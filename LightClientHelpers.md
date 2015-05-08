@@ -35,6 +35,10 @@ https://github.com/ethereum/go-ethereum/wiki/Swarm-Contract
 
 A signed single (non-recursive) PA ensures that someone is motivated to keep some content (represented by a hash) available for at least a specified amount of time. If a PA is presented to the PreimageRegistry contract, someone should upload the preimage of that hash to the contract, otherwise the signer of the PA (and any other signers of the same PA whose signature is presented) gets punished.
 RPAs also contain a simple format descriptor which selects an algorithm (in our case only a small set of pre-defined routines is needed) that specifies which fields of the preimage binary should be considered hash references and which format descriptors apply to those. This way a single RPA referencing a block header and a few format descriptor functions can ensure the availability of the entire block togerher with the intermediate states referenced in the transaction receipts and also the final state of the previous block.
+For a detailed description of RPA types necessary for Ethereum blocks, see:
+
+https://github.com/zsfelfoldi/go-ethereum/wiki/RPA-types
+
 Technically the BC should act as a RPA too, although a RPA that is not a BC should be possible to create as this is a universally useful service that can be used by other services like Swarm-based DAPPs to ensure storage of user data.
 
 
