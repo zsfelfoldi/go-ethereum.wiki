@@ -29,7 +29,7 @@ BCs are created frequently (for every block by every full node) but usually do n
 
 - Recursive Promises of Availability (RPAs)
 
-In order for the clients to be able to know they're getting an honest service, it should also be ensured that no one can get away with signing a BC for a fake block that contains a hash with an unavailable preimage and therefore its incorrectness cannot be proven by showing the wrong state transition. For this reason we use Recursive Promises of Availability (RPAs) that are an extension of single Promises of Availability (PAs) that are also going to be used by Swarm for user data storage. For details see:
+In order for the clients to be able to know they are getting an honest service, it should also be ensured that no one can get away with signing a BC for a fake block that contains a hash with an unavailable preimage and therefore its incorrectness cannot be proven by showing the wrong state transition. For this reason we use Recursive Promises of Availability (RPAs) that are an extension of single Promises of Availability (PAs) that are also going to be used by Swarm for user data storage. For details see:
 
 https://github.com/ethereum/go-ethereum/wiki/Swarm-Contract
 
