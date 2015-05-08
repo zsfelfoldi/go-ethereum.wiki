@@ -14,13 +14,17 @@ For ensuring the availability of Ethereum blocks the following RPA types are def
 - Trie(leafType)
 
 subTrie			Trie(leafType)
+
 leaf			leafType
+
 (if leaf data is <=32 bytes, it is not stored as a reference but then it also won't contain further recursive references)
 
 - BlockHeader
 
 parentHash		PrevBlockHeader
+
 transactionsRoot	Trie(Transaction)
+
 receiptsRoot		Trie(TxReceipt)
 
 - PrevBlockHeader
@@ -38,4 +42,5 @@ Rσ			State
 - Account
 
 storageRoot		Trie(Binary)
+
 codeHash		Binary
