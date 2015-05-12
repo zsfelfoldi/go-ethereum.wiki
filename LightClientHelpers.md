@@ -41,6 +41,9 @@ https://github.com/zsfelfoldi/go-ethereum/wiki/RPA-types
 
 Technically the BC should act as a RPA too, although a RPA that is not a BC should be possible to create as this is a universally useful service that can be used by other services like Swarm-based DAPPs to ensure storage of user data.
 
+A work-in-progress version of the RPA contract can be found here:
+https://github.com/zsfelfoldi/ethapps/blob/master/rpa.sol
+
 
 
 - Chain Commitments (CCs)
