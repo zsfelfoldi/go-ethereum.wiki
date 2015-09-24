@@ -32,10 +32,10 @@ Although a major part of the LES protocol is a duplicate of the "new sync model"
 **Receipts**
 [`+0x10`, [`receipt_0`, `receipt_1`], `...`] Provide a set of receipts which correspond to previously asked in `GetReceipts`.
 
-### LES-specific messages for merkle proofs (LPV1)
+### LES-specific messages for Merkle proofs (LPV1)
 
 **GetProof**
-[`+0x11`, [`roothash`: `B_32`, `key`: `B_32`]] Require peer to return a `Proof` message, containing a Merkle-tree proof of the path starting from the node identified by `nodehash`, then following the nibbles found in order in `key`, until a leaf node or an empty node is found. The `nodehash` may be a root hash of a trie, or it may also be an intermediate node if the client already has some nodes of the required path downloaded.
+[`+0x11`, [`roothash`: `B_32`, `key`: `B_32`]] Require peer to return a `Proof` message, containing a Merkle proof of the value of index `key` from the trie identified by `roothash`.
 The accessed trie may be any of the tries referenced anywhere in the blockchain, including state, contract storage, transactions and receipts tries, and also intermediate states/storages.
 
 **Proof**
