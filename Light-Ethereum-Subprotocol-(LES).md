@@ -34,9 +34,9 @@ Although a major part of the LES protocol is a duplicate of the "new sync model"
 
 ### LES-specific messages for Merkle proofs (LPV1)
 
-**GetProof**
-[`+0x11`, [`roothash`: `B_32`, `key`: `B_32`]] Require peer to return a `Proof` message, containing a Merkle proof of the value of index `key` from the trie identified by `roothash`.
+**GetProofs**
+[`+0x11`, [`roothash`: `B_32`, `key`: `B_32`], `...`] Require peer to return a `Proofs` message, containing one or more Merkle proofs, each proving the value of index `key` from the trie identified by `roothash`.
 The accessed trie may be any of the tries referenced anywhere in the blockchain, including state, contract storage, transactions and receipts tries, and also intermediate states/storages.
 
-**Proof**
-[`+0x12`, [`node_1`, `node_2`...]] Return a Merkle-tree proof consisting of a set of nodes that must be processed in order to access the trie entry value (or prove the absence of an entry) requested in `GetProof`
+**Proofs**
+[`+0x12`, [`node_1`, `node_2`...], `...`] Return a set of Merkle proofs, each consisting of a set of nodes that must be processed in order to access the trie entry value (or prove the absence of an entry) requested in `GetProofs`
