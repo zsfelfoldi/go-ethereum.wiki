@@ -59,4 +59,4 @@ The accessed trie may be any of the tries referenced anywhere in the blockchain,
 [`+0x0d`, `txhash_0`: `B_32`, `txhash_1`: `B_32`, `...`] Require peer to return a `TransactionStatus` message that contains the status of a set of transactions at the current state of the canonical chain and pending transaction set known to the answering peer.
 
 **TransactionStatus**
-[`+0x0e`, [`status`, `blkhash`, `blknum`, `txi`], `...`] Return a set of transaction status records. The `status` can be either `unknown`, `pending` and `executed`. If it is `executed` (included in the current canonical chain), the `blkhash`, `blknum`, `txi` triplet points to its location. If it is `unknown` or `pending`, `blkhash` and `blknum` point to the head of the current canonical chain.
+[`+0x0e`, [`txhash`, `status`, `blkhash`, `blknum`, `txi`], `...`] Return a set of transaction status records. The `status` can be either `unknown`, `pending` and `executed`. If it is `executed` (included in the current canonical chain), the `blkhash`, `blknum`, `txi` triplet points to its location. If it is `unknown` or `pending`, `blkhash` and `blknum` point to the head of the current canonical chain.
