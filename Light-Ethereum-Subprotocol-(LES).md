@@ -4,7 +4,7 @@ Although a major part of the LES protocol is a duplicate of the "new sync model"
 ### Handshake
 
 **Status**
-[`+0x00`: `P`, `protocolVersion`: `P`, `networkId`: `P`, `td`: `P`, `bestHash`: `B_32`, `genesisHash`: `B_32`] Inform a peer of it's current **ethereum** state. This message should be sent _after_ the initial handshake and _prior_ to any **ethereum** related messages.
+[`+0x00`: `P`, `protocolVersion`: `P`, `networkId`: `P`, `td`: `P`, `bestHash`: `B_32`, `genesisHash`: `B_32`] Inform a peer of it's current **LES** state. This message should be sent _after_ the initial handshake and _prior_ to any **LES** related messages.
 * `protocolVersion` is 1 for the LPV1 protocol version.
 * `networkId` should be 0 for testnet, 1 for mainnet.
 * `td`: Total Difficulty of the best chain. Integer, as found in block header.
