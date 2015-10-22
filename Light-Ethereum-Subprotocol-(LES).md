@@ -1,7 +1,7 @@
 The Light Ethereum Subprotocol (LES) proposal describes the protocol used by "light" clients, which only download block headers as they appear and fetch other parts of the blockchain on-demand. They provide full functionality in terms of safely accessing the blockchain, but do not mine and therefore do not take part in the consensus process.
-Although a major part of the LES protocol is a duplicate of the "new sync model" (PV62/63) of the [Ethereum Wire Protocol](https://github.com/ethereum/wiki/wiki/Ethereum-Wire-Protocol), it has been decided to create a separate sub-protocol in order to avoid interference with the consensus-critical ETH network and make it easier to update during the development phase.
+Although a major part of the LES protocol is a duplicate of the "new sync model" (PV62/63) of the [Ethereum Wire Protocol](https://github.com/ethereum/wiki/wiki/Ethereum-Wire-Protocol), it has been decided to create a separate sub-protocol in order to avoid interference with the consensus-critical ETH network and make it easier to update during the development phase. Proposed messages for LES protocol version 1 (LPV1) are the following:
 
-### Messages duplicated from New Model syncing (PV62)
+### Header synchronisation
 
 **NewBlockHashes**
 [`+0x01`: `P`, [`hash_0`: `B_32`, `number_0`: `P`], [`hash_1`: `B_32`, `number_1`: `P`], ...] Specify one or more new blocks which have appeared on the network. To be maximally helpful, nodes should inform peers of all blocks that they may not be aware of. Including hashes that the sending peer could reasonably be considered to know (due to the fact they were previously informed of because that node has itself advertised knowledge of the hashes through `NewBlockHashes`) is considered Bad Form, and may reduce the reputation of the sending node. Including hashes that the sending node later refuses to honour with a proceeding `GetBlockHeaders` message is considered Bad Form, and may reduce the reputation of the sending node.
@@ -12,13 +12,13 @@ Although a major part of the LES protocol is a duplicate of the "new sync model"
 **BlockHeaders**
 [`+0x04`, `blockHeader_0`, `blockHeader_1`, `...`] Reply to `GetBlockHeaders`. The items in the list (following the message ID) are block headers in the format described in the main Ethereum specification, previously asked for in a `GetBlockHeaders` message. This may validly contain no block headers if no block headers were able to be returned for the `GetBlockHeaders` query.
 
+### On-demand data retrieval
+
 **GetBlockBodies**
 [`+0x05`, `hash_0`: `B_32`, `hash_1`: `B_32`, `...`] Require peer to return a `BlockBodies` message. Specify the set of blocks that we're interested in with the hashes.
 
 **BlockBodies**
 [`+0x06`, [`transactions_0`, `uncles_0`] , `...`] Reply to `GetBlockBodies`. The items in the list (following the message ID) are some of the blocks, minus the header, in the format described in the main Ethereum specification, previously asked for in a `GetBlockBodies` message. This may validly contain no block headers if no block headers were able to be returned for the `GetBlockHeaders` query.
-
-### Messages duplicated from fast synchronization (PV63)
 
 **GetNodeData**
 [`+0x0d`, `hash_0`: `B_32`, `hash_1`: `B_32`, `...`] Require peer to return a `NodeData` message. Hint that useful values in it are those which correspond to given hashes.
@@ -32,11 +32,20 @@ Although a major part of the LES protocol is a duplicate of the "new sync model"
 **Receipts**
 [`+0x10`, [`receipt_0`, `receipt_1`], `...`] Provide a set of receipts which correspond to previously asked in `GetReceipts`.
 
-### LES-specific messages for Merkle proofs (LPV1)
-
 **GetProofs**
 [`+0x11`, [`roothash`: `B_32`, `key`: `B_32`], `...`] Require peer to return a `Proofs` message, containing one or more Merkle proofs, each proving the value of index `key` from the trie identified by `roothash`.
 The accessed trie may be any of the tries referenced anywhere in the blockchain, including state, contract storage, transactions and receipts tries, and also intermediate states/storages.
 
 **Proofs**
 [`+0x12`, [`node_1`, `node_2`...], `...`] Return a set of Merkle proofs, each consisting of a set of nodes that must be processed in order to access the trie entry value (or prove the absence of an entry) requested in `GetProofs`
+
+### Transaction relaying
+
+**SendTransactions**
+[`+0x13`, `txdata_1`, `txdata_2`, ...] Require peer to add a set of transactions into its transaction pool and relay them to the ETH network.
+
+**GetTxStatus**
+[`+0x14`, `txhash_0`: `B_32`, `txhash_1`: `B_32`, `...`] Require peer to return a `TxStatus` message that contains the status of a set of transactions at the current state of the canonical chain and pending transaction set known to the answering peer.
+
+**TxStatus**
+[`+0x15`, [`status`, `blkhash`, `blknum`, `txi`], `...`] Return a set of tx status records. The `status` can be either `unknown`, `pending` and `executed`. If it is `executed` (included in the current canonical chain), the `blkhash`, `blknum`, `txi` triplet points to its location. If it is `unknown` or `pending`, `blkhash` and `blknum` point to the head of the current canonical chain.
