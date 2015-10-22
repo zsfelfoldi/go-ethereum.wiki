@@ -1,5 +1,16 @@
-The Light Ethereum Subprotocol (LES) proposal describes the protocol used by "light" clients, which only download block headers as they appear and fetch other parts of the blockchain on-demand. They provide full functionality in terms of safely accessing the blockchain, but do not mine and therefore do not take part in the consensus process.
+The Light Ethereum Subprotocol (LES) proposal describes the protocol used by "light" clients, which only download block headers as they appear and fetch other parts of the blockchain on-demand. They provide full functionality in terms of safely accessing the blockchain, but do not mine and therefore do not take part in the consensus process. Full and archive nodes should also support the LES protocol besides ETH in order to be able to serve light nodes.
 Although a major part of the LES protocol is a duplicate of the "new sync model" (PV62/63) of the [Ethereum Wire Protocol](https://github.com/ethereum/wiki/wiki/Ethereum-Wire-Protocol), it has been decided to create a separate sub-protocol in order to avoid interference with the consensus-critical ETH network and make it easier to update during the development phase. Proposed messages for LES protocol version 1 (LPV1) are the following:
+
+### Handshake
+
+**Status**
+[`+0x00`: `P`, `protocolVersion`: `P`, `networkId`: `P`, `td`: `P`, `bestHash`: `B_32`, `genesisHash`: `B_32`] Inform a peer of it's current **ethereum** state. This message should be sent _after_ the initial handshake and _prior_ to any **ethereum** related messages.
+* `protocolVersion` is 1 for the LPV1 protocol version.
+* `networkId` should be 0 for testnet, 1 for mainnet.
+* `td`: Total Difficulty of the best chain. Integer, as found in block header.
+* `bestHash`: The hash of the best (i.e. highest TD) known block.
+* `genesisHash`: The hash of the Genesis block.
+* `historySince`: Any blockchain data can be retrieved from the node starting from this block number. Zero signals a light node, archive nodes should return 1 (knowing the genesis block is obvious).
 
 ### Header synchronisation
 
