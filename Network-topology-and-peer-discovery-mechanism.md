@@ -6,7 +6,7 @@ The original peer discovery protocol was designed to support the ETH protocol wh
 
 ## Goals
 
-* A well structured, searchable network of nodes offering a certain set of services, prevent isolation
+* A well structured, searchable network of nodes offering a certain set of services, preventing isolation
 * Support for asymmetrical protocols where some nodes offer different feature sets than others, possibly some are only clients
 * Support for large service hierarchies where the set of services (or the set of data the services operate on) are divided into smaller parts, some or all of the nodes only offering a subset of them (see "Topic hierarchy")
 * Multi-level Kademlia network/subnetwork structure that makes it possible to search both for subnetwork and address proximity
@@ -20,12 +20,9 @@ This universal node registry should also realize a web-of-trust mechanism and pr
 
 ## Topic hierarchy
 
-A topic (represented by an uint128) consists of two parts: a topic root (uint96) and a subtopic ID (uint32). The topic root identifies the network of nodes speaking the same protocol (and observing the same blockchain if it is a blockchain-related protocol). The subtopic ID denotes a node of a binary tree called the subtopic tree. (1 is the root, the children of x are 2*x and 2*x+1) Each subtopic represents a set of services provided by the node that "offers" the given subtopic. The set of available services denoted by a child subtopic is always a subset of the services denoted by the parent.
+A topic (represented by an uint128) consists of two parts: a topic root (uint96) and a subtopic ID (uint32). The topic root identifies the network of nodes speaking the same protocol (and observing the same blockchain if it is a blockchain-related protocol). The subtopic ID denotes a node of a binary tree called the subtopic tree. (See below; 1 is the root, the children of x are 2*x and 2*x+1) Each subtopic represents a set of services provided by the node that "offers" the given subtopic. The set of available services denoted by a child subtopic is always a subset of the services denoted by the parent.
 For each subtopic belongs a subnetwork that includes the nodes offering either that subtopic or any descendant of it. It is possible that some subtopics are not offered by anyone but their descendants are. For example, the available nodes can provide 16 disjoint sets of services (like access to 16 equal and disjoint slices of the state), in which case, the four highest levels of subtopics will not be offered but the belonging subnetworks will still exist.
 This also means that the nodes belonging to a subnetwork are a subset of the ones belonging to the parent. The "root network" includes every node offering any topic with the same topic root.
-
-
-## Network topology of service providers
 
 ```
            1
@@ -37,7 +34,11 @@ This also means that the nodes belonging to a subnetwork are a subset of the one
      8   9
 ```
 
-Let's call a subtopic's (or belonging subnetwork's) ancestors, children (but not grandchildren), sibling, and ancestors' siblings its "relatives". For example, 4's relatives are 1, 2, 3, 5, 8, 9. Any node offering a certain subtopic T should have connections inside its own subnetworks (T and ancestors of T) and also to its relatives. This makes it possible to search for a certain required service (a certain subtopic or any of its ancestors) inside the network hierarchy, even if some of the higher level subtopics (larger sets of services) are not offered by anyone.
+
+## Network topology of service providers
+
+
+Let's call a subtopic's (or belonging subnetwork's) ancestors, children (but not grandchildren), sibling, and ancestors' siblings its "relatives". For example, 4's relatives are 1, 2, 3, 5, 8, 9. Any node offering a certain subtopic T should have connections inside its own subnetworks (T and ancestors of T) and also to its relative subnetworks. This makes it possible to search for a certain required service (a certain subtopic or any of its ancestors) inside the network hierarchy, even if some of the higher level subtopics (larger sets of services) are not offered by anyone.
 The subnetworks are Kademlia structures, which makes it possible to also search for address proximity and ensures the possibility to randomly select nodes from an entire subnetwork, keeping the topology healthy. Every node offering a subtopic T should keep a KAD(T) Kademlia table for its own subnetwork and a KAD(R) table for every relative R. A KAD(T) table consists of several "lines", each holding connection info for a few nodes who offer subtopic T or a descendant of it and whose addresses have a certain length of common prefix with our address. An element of KAD(T)(i) can also be an element of KAD(A)(i) where A is an ancestor of T so in practice, most of the connections can be shared with ancestor tables. Also, sibling tables don't need to be populated as much as the "own subnetwork" tables. Still, this means a lot of connections for a big hierarchical network, but they don't need to be kept open, just remembered and later replaced by newer connections as they get old.
 
 
