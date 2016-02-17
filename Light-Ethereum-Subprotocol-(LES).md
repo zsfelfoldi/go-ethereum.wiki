@@ -34,20 +34,19 @@ It has been decided to create a separate sub-protocol in order to avoid interfer
 [`+0x05`, `reqID`: `P`, [`transactions_0`, `uncles_0`] , `...`] Reply to `GetBlockBodies`. The items in the list (following the message ID) are some of the blocks, minus the header, in the format described in the main Ethereum specification, previously asked for in a `GetBlockBodies` message. This may validly contain no block headers if no block headers were able to be returned for the `GetBlockHeaders` query.
 
 **GetNodeData**
-[`+0x06`, `reqID`: `P`, `hash_0`: `B_32`, `hash_1`: `B_32`, `...`] Require peer to return a `NodeData` message. Hint that useful values in it are those which correspond to given hashes.
+[`+0x06`, `reqID`: `P`, `hash_0`: `B_32`, `hash_1`: `B_32`, `...`] Require peer to return a `NodeData` message.
 
 **NodeData**
 [`+0x07`, `reqID`: `P`, `value_0`: `B`, `value_1`: `B`, `...`] Provide a set of values which correspond to previously asked node data hashes from `GetNodeData`. Does not need to contain all; best effort is fine. If it contains none, then has no information for previous `GetNodeData` hashes.
 
 **GetReceipts**
-[`+0x08`, `reqID`: `P`, `hash_0`: `B_32`, `hash_1`: `B_32`, `...`] Require peer to return a `Receipts` message. Hint that useful values in it are those which correspond to blocks of the given hashes.
+[`+0x08`, `reqID`: `P`, `hash_0`: `B_32`, `hash_1`: `B_32`, `...`] Require peer to return a `Receipts` message.
 
 **Receipts**
 [`+0x09`, `reqID`: `P`, [`receipt_0`, `receipt_1`], `...`] Provide a set of receipts which correspond to previously asked in `GetReceipts`.
 
 **GetProofs**
-[`+0x0a`, `reqID`: `P`, [`roothash`: `B_32`, `key`: `B_32`], `...`] Require peer to return a `Proofs` message, containing one or more Merkle proofs, each proving the value of index `key` from the trie identified by `roothash`.
-The accessed trie may be any of the tries referenced anywhere in the blockchain, including state, contract storage, transactions and receipts tries, and also intermediate states/storages.
+[`+0x0a`, `reqID`: `P`, [`blockhash`: `B_32`, `key`: `B_32`, `key2`: `B_32`], `...`] Require peer to return a `Proofs` message, containing one or more Merkle proofs, each proving the value of index `key` from the state trie of the given block (if `key2` is empty), or the storage value of index `key2` from the storage trie referenced in the account at `key`.
 
 **Proofs**
 [`+0x0b`, `reqID`: `P`, [`node_1`, `node_2`...], `...`] Return a set of Merkle proofs, each consisting of a set of nodes that must be processed in order to access the trie entry value (or prove the absence of an entry) requested in `GetProofs`
@@ -56,3 +55,9 @@ The accessed trie may be any of the tries referenced anywhere in the blockchain,
 
 **SendTransactions**
 [`+0x0c`, `txdata_1`, `txdata_2`, ...] Require peer to add a set of transactions into its transaction pool and relay them to the ETH network.
+
+**GetTxHashes**
+[`+0x0d`, `reqID`: `P`, `hash_0`: `B_32`, `hash_1`: `B_32`, `...`] Require peer to return a `TxHashes` message.
+
+**TxHashes**
+[`+0x0e`, `reqID`: `P`, [`txhash_0`, `txhash_1`], `...`] Provide an ordered list of transaction hashes of blocks which correspond to previously asked in `GetTxHashes`.
