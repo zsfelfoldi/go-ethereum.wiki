@@ -13,6 +13,7 @@ The server announces three values during handshake:
 * Minimum Rate of Recharge (MRR)
 
 It sets the Buffer Value (BV) of the client to BL. If a request is received from a client, it calculates the cost according to its own estimates (but not higher than MRC), then decudes it from BV. If BV goes negative, drops the peer, otherwise starts serving the request. The reply message contains the current BV (possibly higher than the value calculated when receiving the request, since BV is constantly recharged). Note that since the server can always determine any cost up to MRC for a request (and a client should not assume otherwise), it can drop a client without even processing the message and calculating its cost if it receives one while BV < MRC because that's already a protocol breach.
+
 The client always has a lowest estimate for its current BV, called BLE. It
 
 * sets BLE to BL at handshake
