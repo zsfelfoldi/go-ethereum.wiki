@@ -12,7 +12,7 @@ The server announces three values during handshake:
 * Maximum Request Cost (MRC)
 * Minimum Rate of Recharge (MRR)
 
-It sets the Buffer Value (BV) of the client to BL. If a request is received from a client, it calculates the cost according to its own estimates (but not higher than MRC), then decudes it from BV. If BV goes negative, drops the peer, otherwise starts serving the request. The reply message contains the current BV (possibly higher than the value calculated when receiving the request, since BV is constantly recharged). Note that since the server can always determine any cost up to MRC for a request (and a client should not assume otherwise), it can drop a client without even processing the message and calculating its cost if it receives one while BV < MRC because that's already a protocol breach.
+It sets the Buffer Value (BV) of the client to BL. If a request is received from a client, it calculates the cost according to its own estimates (but not higher than MRC), then deduces it from BV. If BV goes negative, drops the peer, otherwise starts serving the request. The reply message contains a BV value that is the previously calculated BV plus the amount recharged during the time spent serving. Note that since the server can always determine any cost up to MRC for a request (and a client should not assume otherwise), it can drop a client without even processing the message and calculating its cost if it receives one while BV < MRC because that's already a protocol breach.
 
 The client always has a lowest estimate for its current BV, called BLE. It
 
@@ -20,4 +20,4 @@ The client always has a lowest estimate for its current BV, called BLE. It
 * doesn't send any request to the server when BLE < MRC
 * deduces MRC when sending a request
 * recharges BLE at the rate of MRR when less than BL
-* updates it with the BV value when it receives a reply message
+* when a reply message with a new BV value is received, it sets BLE to BV-k*MRC, where k is the number of requests sent after the one belonging to this reply.
