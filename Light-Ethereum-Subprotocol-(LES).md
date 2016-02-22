@@ -22,6 +22,7 @@ Every reply message contains a `BV` (Buffer Value) flow control feedback field, 
 * `bestHash`: The hash of the best (i.e. highest TD) known block.
 * `genesisHash`: The hash of the Genesis block.
 * `historySince`: Any blockchain data can be retrieved from the node starting from this block number. Zero signals a light node, archive nodes should return 1 (knowing the genesis block is obvious).
+* `BL`, `MRC`, `MRR`: see [Client Side Flow Control](https://github.com/zsfelfoldi/go-ethereum/wiki/Client-Side-Flow-Control-model-for-the-LES-protocol)
 
 ### Header synchronisation
 
