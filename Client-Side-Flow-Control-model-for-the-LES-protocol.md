@@ -8,16 +8,16 @@ Let us assume that serving each request has a cost (depending on type and parame
 
 The server announces three parameters during handshake (RLP data types noted after each):
 
-* Buffer Limit (BL): `P`
-* Maximum Request Cost table (MRC): [[`MsgCode`: `P`, `BaseCost`: `P`, `ReqCost`: `P`], ...]
-* Minimum Rate of Recharge (MRR): `P`
+* Buffer Limit (`BL`): `P`
+* Maximum Request Cost table (`MRC`): [[`MsgCode`: `P`, `BaseCost`: `P`, `ReqCost`: `P`], ...]
+* Minimum Rate of Recharge (`MRR`): `P`
 
-It sets the Buffer Value (BV) of the client to BL. If a request is received from a client, it calculates the cost according to its own estimates (but not higher than MaxCost, which equals to `BaseCost` + `ReqCost` * N, where N is the number of individual elements asked in the request), then deduces it from BV. If BV goes negative, drops the peer, otherwise starts serving the request. The reply message contains a BV value that is the previously calculated BV plus the amount recharged during the time spent serving. Note that since the server can always determine any cost up to MaxCost for a request (and a client should not assume otherwise), it can drop a client without even processing the message and calculating its cost if it receives one while BV < MaxCost because that's already a protocol breach.
+It sets the Buffer Value (`BV`) of the client to `BL`. If a request is received from a client, it calculates the cost according to its own estimates (but not higher than `MaxCost`, which equals to `BaseCost` + `ReqCost` * `N`, where `N` is the number of individual elements asked in the request), then deduces it from `BV`. If `BV` goes negative, drops the peer, otherwise starts serving the request. The reply message contains a `BV` value that is the previously calculated `BV` plus the amount recharged during the time spent serving. Note that since the server can always determine any cost up to `MaxCost` for a request (and a client should not assume otherwise), it can drop a client without even processing the message and calculating its cost if it receives one while `BV` < `MaxCost` because that's already a protocol breach.
 
-The client always has a lowest estimate for its current BV, called BLE. It
+The client always has a lowest estimate for its current `BV`, called `BLE`. It
 
-* sets BLE to BL at handshake
-* doesn't send any request to the server when BLE < MRC
-* deduces MRC when sending a request
-* recharges BLE at the rate of MRR when less than BL
-* when a reply message with a new BV value is received, it sets BLE to BV-k*MRC, where k is the number of requests sent after the one belonging to this reply.
+* sets `BLE` to `BL` at handshake
+* doesn't send any request to the server when `BLE` < `MaxCost`
+* deduces `MaxCost` when sending a request
+* recharges `BLE` at the rate of `MRR` when less than `BL`
+* when a reply message with a new `BV` value is received, it sets `BLE` to `BV`-Sum(`MaxCost`), summing the `MaxCost` values of requests sent after the one belonging to this reply.
