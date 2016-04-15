@@ -15,14 +15,20 @@ Every reply message contains a `BV` (Buffer Value) flow control feedback field, 
 ### Handshake
 
 **Status**
-[`+0x00`, `protocolVersion`: `P`, `networkId`: `P`, `td`: `P`, `bestHash`: `B_32`, `genesisHash`: `B_32`, `historySince`: `P`, `BL`: `P`, `MRC`: `P`, `MRR`: `P`] Inform a peer of it's current LES state. This message should be sent _after_ the initial handshake and _prior_ to any LES related messages.
-* `protocolVersion` is 1 for the LPV1 protocol version.
-* `networkId` should be 0 for testnet, 1 for mainnet.
-* `td`: Total Difficulty of the best chain. Integer, as found in block header.
-* `bestHash`: The hash of the best (i.e. highest TD) known block.
-* `genesisHash`: The hash of the Genesis block.
-* `historySince`: Any blockchain data can be retrieved from the node starting from this block number. Zero signals a light node, archive nodes should return 1 (knowing the genesis block is obvious).
+[`+0x00`, [`key_0`, `value_0`], [`key_1`, `value_1`], ...] Inform a peer of the sender's current LES state. This message should be sent _after_ the initial handshake and _prior_ to any LES related messages. The following keys should be present in order to be accepted by a LES/1 node: (value types are noted after the key string)
+
+* "protocolVersion" `P`: is 1 for the LPV1 protocol version.
+* "networkId": `P` should be 0 for testnet, 1 for mainnet.
+* "td": `P` Total Difficulty of the best chain. Integer, as found in block header.
+* "bestHash": `B_32` the hash of the best (i.e. highest TD) known block.
+* "genesisHash": `B_32` the hash of the Genesis block.
+* "odrClient"
+* "odrServer"
+
+* "historySince`: Any blockchain data can be retrieved from the node starting from this block number. Zero signals a light node, archive nodes should return 1 (knowing the genesis block is obvious).
 * `BL`, `MRC`, `MRR`: see [Client Side Flow Control](https://github.com/zsfelfoldi/go-ethereum/wiki/Client-Side-Flow-Control-model-for-the-LES-protocol)
+
+`protocolVersion`: `P`, `networkId`: `P`, `td`: `P`, `bestHash`: `B_32`, `genesisHash`: `B_32`, `historySince`: `P`, `BL`: `P`, `MRC`: `P`, `MRR`: `P`]
 
 ### Header synchronisation
 
