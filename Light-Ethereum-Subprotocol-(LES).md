@@ -50,7 +50,7 @@ Every reply message contains a `BV` (Buffer Value) flow control feedback field, 
 [`+0x07`, `reqID`: `P`, `BV`: `P`, [`receipt_0`, `receipt_1`], `...`] Provide a set of receipts which correspond to the block hashes previously asked in `GetReceipts`.
 
 **GetProofs**
-[`+0x08`, `reqID`: `P`, [`blockhash`: `B_32`, `key`: `B_32`, `key2`: `B_32`, `fromLevel`: `P`], `...`] Require peer to return a `Proofs` message, containing one or more Merkle proofs, each proving the value of index `key` from the state trie of the given block (if `key2` is empty), or the storage value of index `key2` from the storage trie referenced in the account at `key`. If `fromLevel` is greater than zero, the given count of trie nodes (starting from the root) can be omitted from the proof.
+[`+0x08`, `reqID`: `P`, [`blockhash`: `B_32`, `key`: `B_32`, `key2`: `B_32`, `fromLevel`: `P`], `...`] Require peer to return a `Proofs` message, containing one or more Merkle proofs, each proving the value of index `key` from the state trie of the given block (if `key2` is empty), or the storage value of index `key2` from the storage trie referenced in the account at `key`. If `fromLevel` is greater than zero, the given number of trie nodes closest to the root can be omitted from the proof.
 
 **Proofs**
 [`+0x09`, `reqID`: `P`, `BV`: `P`, [`node_1`, `node_2`...], `...`] Return a set of Merkle proofs, each consisting of a set of nodes that must be processed in order to access the trie entry value (or prove the absence of an entry) requested in `GetProofs`
