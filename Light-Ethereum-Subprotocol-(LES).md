@@ -22,8 +22,10 @@ Every reply message contains a `BV` (Buffer Value) flow control feedback field, 
 * "td" `P`: Total Difficulty of the best chain. Integer, as found in block header.
 * "bestHash" `B_32`: the hash of the best (i.e. highest TD) known block.
 * "genesisHash" `B_32`: the hash of the Genesis block.
-* "odrClient" (no value): present if the peer needs ODR services.
-* "odrServer" (no value): present if the peer can serve ODR requests.
+* "serveHeaders" (no value): present if the peer can serve header chain downloads.
+* "serveChainSince" `P`: present if the peer can serve Body/Receipts ODR requests starting from the given block number.
+* "serveStateSince" `P`: present if the peer can serve Proof/Code ODR requests starting from the given block number.
+* "txRelay" (no value): present if the peer can relay transactions to the ETH network.
 * "flowControl/BL", "flowControl/MRC", "flowControl/MRR": see [Client Side Flow Control](https://github.com/zsfelfoldi/go-ethereum/wiki/Client-Side-Flow-Control-model-for-the-LES-protocol)
 
 
