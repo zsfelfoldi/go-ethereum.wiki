@@ -1,6 +1,6 @@
 On 30/06/2016, the public test phase for the Ethereum Light Client has been started. During this period users, application developers and alternative client developers will already have a chance to evaluate the LES/1 protocol and its Go Ethereum implementation while we're shaving off the remaining rough edges and implementing the missing parts. The protocol and API implementation is mostly working but not thoroughly tested yet so expect some surprises, please be careful (try on the testnet or do not operate with too much money is you're using it on the mainnet) and if something is not working as expected, please report it on the https://gitter.im/ethereum/light-client gitter channel after checking the Known Bugs and Missing Features and Recent Updates sections.
 
-*** Compiling and running
+### Compiling and running
 
 - download the https://github.com/zsfelfoldi/go-ethereum/tree/light-stable branch
 - build it with Go 1.6 (won't compile with earlier versions)
@@ -9,7 +9,7 @@ On 30/06/2016, the public test phase for the Ethereum Light Client has been star
 - you can run the light client with the same (default) data directory you use with the normal client, it uses a separate "lightchaindata" database directory instead of the standard "chaindata" so it won't interfere with your regular chain database (can't run the two simultaneously with the same datadir though).
 - expect a 10-20 minute sync time for the entire chain, <1 minute for a week's amount of blocks
 
-*** LES servers
+### LES servers
 
 LES is an asymmetrical (client-server) protocol which needs to download data from a regular "full" node. After the official release of a LES-capable Geth version, hopefully many full nodes will offer LES services with a limited bandwidth that ensures that it doesn't interfere with their normal operation. In a subsequent release a micropayment option is planned that can buy a higher priority/bandwidth for clients and provide incentive for the servers. In the meantime though, there are no user-operated LES servers available, and also our current peer discovery mechanism needs to be improved (work in progress) in order for clients to be able to reliably find servers.
 
@@ -17,3 +17,16 @@ For the test period, we have set up two test servers (one for mainnet, one for t
 
 If a light client has no server attached or the server is too busy, it cannot read anything from the chain/state so it is possible that requests get blocked. Every request can be cancelled by closing and reopening the RPC channel. In the current version the console has a 5 second timeout (will be user configurable in later versions).
 
+### Notes for application developers
+
+- applications should also be aware of the possibility that requests get blocked for a longer period
+- in many cases, apps retrieve blocks but really only need data that are present in the block headers. With a light client, retrieving headers is much cheaper (faster) than retrieving blocks since headers are present locally while block bodies are requested from a server. Currently there are no functions to retrieve header data only but we'll probably add such API extensions soon.
+- in a light client, transaction pool works differently. It never receives transactions that are created elsewhere, it only keeps track of locally created ones. This means that retrieving pending transactions will only return locally created (but not yet mined) transactions.
+
+### Known Bugs and Missing Features
+
+- VM log filter for new blocks doesn't work yet. Searching for past logs works, but be aware that it is slower because the "MIP mapping" optimization is a bit more complicated to properly implement in a light client (not impossible though, will probably be added in future versions). Currently, scanning the entire chain for logs might take 1-2 minutes.
+
+### Recent Updates
+
+- 06/30/2016 Initial test release
