@@ -19,8 +19,9 @@ Every reply message contains a `BV` (Buffer Value) flow control feedback field, 
 
 * "protocolVersion" `P`: is 1 for the LPV1 protocol version.
 * "networkId" `P`: should be 0 for testnet, 1 for mainnet.
-* "td" `P`: Total Difficulty of the best chain. Integer, as found in block header.
-* "bestHash" `B_32`: the hash of the best (i.e. highest TD) known block.
+* "headTd" `P`: Total Difficulty of the best chain. Integer, as found in block header.
+* "headHash" `B_32`: the hash of the best (i.e. highest TD) known block.
+* "headNum" `P`: the number of the best (i.e. highest TD) known block.
 * "genesisHash" `B_32`: the hash of the Genesis block.
 * "serveHeaders" (no value): present if the peer can serve header chain downloads.
 * "serveChainSince" `P`: present if the peer can serve Body/Receipts ODR requests starting from the given block number.
