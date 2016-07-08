@@ -1,11 +1,11 @@
-On 30/06/2016, the public test phase for the Ethereum Light Client has been started. During this period users, application developers and alternative client developers will already have a chance to evaluate the [Light Ethereum Subprotocol (LES)](https://github.com/zsfelfoldi/go-ethereum/wiki/Light-Ethereum-Subprotocol-(LES)) and its Go Ethereum implementation while we're shaving off the remaining rough edges and implementing the missing parts. The protocol and API implementation is mostly working but not thoroughly tested yet so expect some surprises, please be careful (try on the testnet or do not operate with too much money if you're using it on the mainnet). If something is not working as expected, please report it on the https://gitter.im/ethereum/light-client gitter channel after checking the Known Bugs and Missing Features and Recent Updates sections.
+On 30/06/2016, the public test phase for the Ethereum Light Client has started. During this period users, application developers and alternative client developers will already have a chance to evaluate the [Light Ethereum Subprotocol (LES)](https://github.com/zsfelfoldi/go-ethereum/wiki/Light-Ethereum-Subprotocol-(LES)) and its Go Ethereum implementation while we're shaving off the remaining rough edges and implementing the missing parts. The protocol and API implementation is mostly working but not thoroughly tested yet so expect some surprises, please be careful (try on the testnet or do not operate with too much money if you're using it on the mainnet). If something is not working as expected, please report it on the https://gitter.im/ethereum/light-client gitter channel after checking the Known Bugs and Missing Features and Recent Updates sections.
 
 ### Compiling and running
 
 - download the https://github.com/zsfelfoldi/go-ethereum/tree/light-stable branch
 - build it with Go 1.6 (won't compile with earlier versions)
 - add the "--light" flag for light client mode
-- you can also run it on the testnet by also specifying the "--testnet" flag
+- you can also run it on the testnet by specifying the "--testnet" flag
 - you can run the light client with the same (default) data directory you use with the normal client, it uses a separate "lightchaindata" database directory instead of the standard "chaindata" so it won't interfere with your regular chain database (can't run the two simultaneously with the same datadir though).
 - initial syncing starts from a trusted checkpoint (later this will be implemented in a trustless way). Past headers are still accessible on-demand. Trusted checkpoints are hardcoded into the source both for the mainnet and testnet.
 
