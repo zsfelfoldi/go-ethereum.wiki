@@ -7,7 +7,7 @@ On 30/06/2016, the public test phase for the Ethereum Light Client has been star
 - add the "--light" flag for light client mode
 - you can also run it on the testnet by also specifying the "--testnet" flag
 - you can run the light client with the same (default) data directory you use with the normal client, it uses a separate "lightchaindata" database directory instead of the standard "chaindata" so it won't interfere with your regular chain database (can't run the two simultaneously with the same datadir though).
-- expect a 10-20 minute sync time for the entire chain, <1 minute for a week's amount of blocks
+- initial syncing starts from a trusted checkpoint (later this will be implemented in a trustless way). Past headers are still accessible on-demand. Trusted checkpoints are hardcoded into the source both for the mainnet and testnet.
 
 ### LES servers
 
@@ -30,3 +30,4 @@ If a light client has no server attached or the server is too busy, it cannot re
 ### Recent Updates
 
 - 06/30/2016 Initial test release
+- 07/08/2016 Instant sync from trusted checkpoint
