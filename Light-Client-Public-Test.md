@@ -31,3 +31,4 @@ If a light client has no server attached or the server is too busy, it cannot re
 
 - 06/30/2016 Initial test release
 - 07/08/2016 Instant sync from trusted checkpoint
+- 07/19/2016 Rewrote header fetcher, rebased on latest develop
