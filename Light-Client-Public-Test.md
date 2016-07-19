@@ -2,9 +2,9 @@ On 30/06/2016, the public test phase for the Ethereum Light Client has started. 
 
 ### Compiling and running
 
-- download the https://github.com/zsfelfoldi/go-ethereum/tree/light-stable branch
+- git clone -b light-stable https://github.com/zsfelfoldi/go-ethereum.git
 - build it with Go 1.6 (won't compile with earlier versions)
-- add the "--light" flag for light client mode
+- add the "--light" flag for light client mode (run "geth --light console" for console mode)
 - you can also run it on the testnet by specifying the "--testnet" flag
 - you can run the light client with the same (default) data directory you use with the normal client, it uses a separate "lightchaindata" database directory instead of the standard "chaindata" so it won't interfere with your regular chain database (can't run the two simultaneously with the same datadir though).
 - initial syncing starts from a trusted checkpoint (later this will be implemented in a trustless way). Past headers are still accessible on-demand. Trusted checkpoints are hardcoded into the source both for the mainnet and testnet.
