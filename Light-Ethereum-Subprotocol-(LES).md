@@ -15,25 +15,26 @@ Every reply message contains a `BV` (Buffer Value) flow control feedback field, 
 ### Handshake
 
 **Status**
-[`+0x00`, [`key_0`, `value_0`], [`key_1`, `value_1`], ...] Inform a peer of the sender's current LES state. This message should be sent _after_ the initial handshake and _prior_ to any LES related messages. The following keys should be present in order to be accepted by a LES/1 node: (value types are noted after the key string)
+[`+0x00`, [`key_0`, `value_0`], [`key_1`, `value_1`], ...] Inform a peer of the sender's current LES state. This message should be sent _after_ the initial handshake and _prior_ to any LES related messages. The following keys should be present (except the optional ones) in order to be accepted by a LES/1 node: (value types are noted after the key string)
 
 * "protocolVersion" `P`: is 1 for the LPV1 protocol version.
 * "networkId" `P`: should be 0 for testnet, 1 for mainnet.
 * "headTd" `P`: Total Difficulty of the best chain. Integer, as found in block header.
 * "headHash" `B_32`: the hash of the best (i.e. highest TD) known block.
 * "headNum" `P`: the number of the best (i.e. highest TD) known block.
-* "genesisHash" `B_32`: the hash of the Genesis block.
-* "serveHeaders" (no value): present if the peer can serve header chain downloads.
-* "serveChainSince" `P`: present if the peer can serve Body/Receipts ODR requests starting from the given block number.
-* "serveStateSince" `P`: present if the peer can serve Proof/Code ODR requests starting from the given block number.
-* "txRelay" (no value): present if the peer can relay transactions to the ETH network.
+* "genesisHash" `B_32` (optional): the hash of the Genesis block.
+* "serveHeaders" (optional, no value): present if the peer can serve header chain downloads.
+* "serveChainSince" `P` (optional): present if the peer can serve Body/Receipts ODR requests starting from the given block number.
+* "serveStateSince" `P` (optional): present if the peer can serve Proof/Code ODR requests starting from the given block number.
+* "txRelay" (optional, no value): present if the peer can relay transactions to the ETH network.
 * "flowControl/BL", "flowControl/MRC", "flowControl/MRR": see [Client Side Flow Control](https://github.com/zsfelfoldi/go-ethereum/wiki/Client-Side-Flow-Control-model-for-the-LES-protocol)
 
+Unknown keys should be ignored by both sides. This allows announcing additional capabilities while staying compatible with the LES/1 protocol version.
 
 ### Header synchronisation
 
 **Announce**
-[`+0x01`, `headHash`: `B_32`, `headNumber`: `P`, `headTd`: `P`, [`key_0`, `value_0`], [`key_1`, `value_1`], ...] Announce a new chain head and optionally also a change to some of the values announced at handshake. A restrictive change of server capabilities (for example, an increase of "serveStateSince" due to state pruning) should be announced at least 10 seconds prior to actually restricting those capabilities in order to avoid asynchronous problems. Announcing a head with a lower or equal TD than previously announced is considered Bad Form, and may reduce the reputation of the sending node. Announcing a head that the sending node later refuses to honour with a proceeding `GetBlockHeaders` message (with number and TD also matching) is considered Bad Form, and may reduce the reputation of the sending node.
+[`+0x01`, `headHash`: `B_32`, `headNumber`: `P`, `headTd`: `P`, [`key_0`, `value_0`], [`key_1`, `value_1`], ...] Announce a new chain head and optionally also a change to some of the values announced at handshake. A restrictive change of server capabilities (for example, an increase of "serveStateSince" due to state pruning) should be announced at least 10 seconds prior to actually restricting those capabilities in order to avoid asynchronous problems. Changes to unknown keys should be ignored. Changes to known keys that make no sense lead to disconnection. Announcing a head with a lower or equal TD than previously announced or a head that the sending node later refuses to honour with a proceeding `GetBlockHeaders` message (with number and TD also matching) is considered Bad Form, and may lead to disconnection or reduce the reputation of the sending node.
 
 **GetBlockHeaders**
 [`+0x02`, `reqID`: `P`, `block`: { `P` , `B_32` }, `maxHeaders`: `P`, `skip`: `P`, `reverse`: `P` in { `0` , `1` } ] Require peer to return a `BlockHeaders` message. Reply must contain a number of block headers, of rising number when `reverse` is `0`, falling when `1`, `skip` blocks apart, beginning at block `block` (denoted by either number or hash) in the canonical chain, and with at most `maxHeaders` items.
