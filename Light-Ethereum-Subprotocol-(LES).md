@@ -32,8 +32,8 @@ Every reply message contains a `BV` (Buffer Value) flow control feedback field, 
 
 ### Header synchronisation
 
-**NewBlockHashes**
-[`+0x01`, [`hash_0`: `B_32`, `number_0`: `P`, `td_0`: `P`], [`hash_1`: `B_32`, `number_1`: `P`, `td_1`: `P`], ...] Specify one or more new blocks which have appeared on the network. To be maximally helpful, nodes should inform peers of all blocks that they may not be aware of. Including hashes that the sending peer could reasonably be considered to know (due to the fact they were previously informed of because that node has itself advertised knowledge of the hashes through `NewBlockHashes`) is considered Bad Form, and may reduce the reputation of the sending node. Including hashes that the sending node later refuses to honour with a proceeding `GetBlockHeaders` message is considered Bad Form, and may reduce the reputation of the sending node.
+**Announce**
+[`+0x01`, `headHash`: `B_32`, `headNumber`: `P`, `headTd`: `P`, [`key_0`, `value_0`], [`key_1`, `value_1`], ...] Announce a new chain head and optionally also a change to some of the values announced at handshake. A restrictive change of server capabilities (for example, an increase of "serveStateSince" due to state pruning) should be announced at least 10 seconds prior to actually restricting those capabilities in order to avoid asynchronous problems. Announcing a head with a lower or equal TD than previously announced is considered Bad Form, and may reduce the reputation of the sending node. Announcing a head that the sending node later refuses to honour with a proceeding `GetBlockHeaders` message (with number and TD also matching) is considered Bad Form, and may reduce the reputation of the sending node.
 
 **GetBlockHeaders**
 [`+0x02`, `reqID`: `P`, `block`: { `P` , `B_32` }, `maxHeaders`: `P`, `skip`: `P`, `reverse`: `P` in { `0` , `1` } ] Require peer to return a `BlockHeaders` message. Reply must contain a number of block headers, of rising number when `reverse` is `0`, falling when `1`, `skip` blocks apart, beginning at block `block` (denoted by either number or hash) in the canonical chain, and with at most `maxHeaders` items.
