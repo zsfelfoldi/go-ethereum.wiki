@@ -22,7 +22,7 @@ Every reply message contains a `BV` (Buffer Value) flow control feedback field, 
 * "headTd" `P`: Total Difficulty of the best chain. Integer, as found in block header.
 * "headHash" `B_32`: the hash of the best (i.e. highest TD) known block.
 * "headNum" `P`: the number of the best (i.e. highest TD) known block.
-* "genesisHash" `B_32` (optional): the hash of the Genesis block.
+* "genesisHash" `B_32`: the hash of the Genesis block.
 * "serveHeaders" (optional, no value): present if the peer can serve header chain downloads.
 * "serveChainSince" `P` (optional): present if the peer can serve Body/Receipts ODR requests starting from the given block number.
 * "serveStateSince" `P` (optional): present if the peer can serve Proof/Code ODR requests starting from the given block number.
