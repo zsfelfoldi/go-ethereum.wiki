@@ -1,4 +1,5 @@
-The [Light Ethereum Subprotocol (LES)](https://github.com/zsfelfoldi/go-ethereum/wiki/Light-Ethereum-Subprotocol-(LES)) and its Geth implementation are currently in az experimental "alpha" stage.
+The [Light Ethereum Subprotocol (LES)](https://github.com/zsfelfoldi/go-ethereum/wiki/Light-Ethereum-Subprotocol-(LES)) and its Geth implementation are currently in experimental "alpha" stage and may still contain critical bugs. Please consider this when using it with accounts that contain a high amount of funds or have
+control over high value assets.
 
 ### Things you should know
 
@@ -11,9 +12,10 @@ The [Light Ethereum Subprotocol (LES)](https://github.com/zsfelfoldi/go-ethereum
 
 - most of the LES/1 protocol version is finalized but the specification and communication of server capabilities is still under development
 - the light API is similar to the full node API, some more work might be needed in order to always work smoothly with Mist but it usually works without any noticeable difference
+- RLPx v5 protocol is still being developed and message formats will change in the future but it serves its current purpose to find servers for light clients
 
 ### Coming soon
 
-- finalized peer discovery protocol
+- peer discovery protocol getting closer to its final form (still needs more testing and wider consensus)
 - server selection based on service quality statistics
 - garbage collection
