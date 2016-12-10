@@ -40,39 +40,39 @@ Unknown keys should be ignored by both sides. This allows announcing additional 
 [`+0x02`, `reqID`: `P`, `block`: { `P` , `B_32` }, `maxHeaders`: `P`, `skip`: `P`, `reverse`: `P` in { `0` , `1` } ] Require peer to return a `BlockHeaders` message. Reply must contain a number of block headers, of rising number when `reverse` is `0`, falling when `1`, `skip` blocks apart, beginning at block `block` (denoted by either number or hash) in the canonical chain, and with at most `maxHeaders` items.
 
 **BlockHeaders**
-[`+0x03`, `reqID`: `P`, `BV`: `P`, `blockHeader_0`, `blockHeader_1`, ...] Reply to `GetBlockHeaders`. The items in the list (following the message ID) are block headers in the format described in the main Ethereum specification, previously asked for in a `GetBlockHeaders` message. This may validly contain no block headers if no block headers were able to be returned for the `GetBlockHeaders` query.
+[`+0x03`, `reqID`: `P`, `BV`: `P`, [`blockHeader_0`, `blockHeader_1`, ...]] Reply to `GetBlockHeaders`. The items in the list (following the message ID) are block headers in the format described in the main Ethereum specification, previously asked for in a `GetBlockHeaders` message. This may validly contain no block headers if no block headers were able to be returned for the `GetBlockHeaders` query.
 
 ### On-demand data retrieval
 
 **GetBlockBodies**
-[`+0x04`, `reqID`: `P`, `hash_0`: `B_32`, `hash_1`: `B_32`, ...] Require peer to return a `BlockBodies` message. Specify the set of blocks that we're interested in with the hashes.
+[`+0x04`, `reqID`: `P`, [`hash_0`: `B_32`, `hash_1`: `B_32`, ...]] Require peer to return a `BlockBodies` message. Specify the set of blocks that we're interested in with the hashes.
 
 **BlockBodies**
-[`+0x05`, `reqID`: `P`, `BV`: `P`, [`transactions_0`, `uncles_0`] , ...] Reply to `GetBlockBodies`. The items in the list (following the message ID) are some of the blocks, minus the header, in the format described in the main Ethereum specification, previously asked for in a `GetBlockBodies` message.
+[`+0x05`, `reqID`: `P`, `BV`: `P`, [ [`transactions_0`, `uncles_0`] , ...]] Reply to `GetBlockBodies`. The items in the list (following the message ID) are some of the blocks, minus the header, in the format described in the main Ethereum specification, previously asked for in a `GetBlockBodies` message.
 
 **GetReceipts**
-[`+0x06`, `reqID`: `P`, `hash_0`: `B_32`, `hash_1`: `B_32`, ...] Require peer to return a `Receipts` message.
+[`+0x06`, `reqID`: `P`, [`hash_0`: `B_32`, `hash_1`: `B_32`, ...]] Require peer to return a `Receipts` message.
 
 **Receipts**
-[`+0x07`, `reqID`: `P`, `BV`: `P`, [`receipt_0`, `receipt_1`], ...] Provide a set of receipts which correspond to the block hashes previously asked in `GetReceipts`.
+[`+0x07`, `reqID`: `P`, `BV`: `P`, [ [`receipt_0`, `receipt_1`, ...], ...]] Provide a set of receipts which correspond to the block hashes previously asked in `GetReceipts`.
 
 **GetProofs**
-[`+0x08`, `reqID`: `P`, [`blockhash`: `B_32`, `key`: `B_32`, `key2`: `B_32`, `fromLevel`: `P`], ...] Require peer to return a `Proofs` message, containing one or more Merkle proofs, each proving the value of index `key` from the state trie of the given block (if `key2` is empty), or the storage value of index `key2` from the storage trie referenced in the account at `key`. If `fromLevel` is greater than zero, the given number of trie nodes closest to the root can be omitted from the proof.
+[`+0x08`, `reqID`: `P`, [ [`blockhash`: `B_32`, `key`: `B_32`, `key2`: `B_32`, `fromLevel`: `P`], ...]] Require peer to return a `Proofs` message, containing one or more Merkle proofs, each proving the value of index `key` from the state trie of the given block (if `key2` is empty), or the storage value of index `key2` from the storage trie referenced in the account at `key`. If `fromLevel` is greater than zero, the given number of trie nodes closest to the root can be omitted from the proof.
 
 **Proofs**
-[`+0x09`, `reqID`: `P`, `BV`: `P`, [`node_1`, `node_2`...], ...] Return a set of Merkle proofs, each consisting of a set of nodes that must be processed in order to access the trie entry value (or prove the absence of an entry) requested in `GetProofs`
+[`+0x09`, `reqID`: `P`, `BV`: `P`, [ [`node_1`, `node_2`, ...], ...]] Return a set of Merkle proofs, each consisting of a set of nodes that must be processed in order to access the trie entry value (or prove the absence of an entry) requested in `GetProofs`
 
 **GetContractCodes**
-[`+0x0a`, `reqID`: `P`, [`blockhash`: `B_32`, `key`: `B_32`], ...] Require peer to return a `ContractCodes` message.
+[`+0x0a`, `reqID`: `P`, [ [`blockhash`: `B_32`, `key`: `B_32`], ...]] Require peer to return a `ContractCodes` message.
 
 **ContractCodes**
-[`+0x0b`, `reqID`: `P`, `BV`: `P`, `value_0`: `B`, `value_1`: `B`, ...] Provide a set of contract codes which correspond to the block hashes and account keys previously asked in `GetContractCodes`.
+[`+0x0b`, `reqID`: `P`, `BV`: `P`, [`value_0`: `B`, `value_1`: `B`, ...]] Provide a set of contract codes which correspond to the block hashes and account keys previously asked in `GetContractCodes`.
 
 **GetHeaderProofs**
-[`+0x0d`, `reqID`: `P`, [`chtNumber`: `P`, `blockNumber`: `P`, `fromLevel`: `P`], ...] Require peer to return a `HeaderProofs` message, containing one or more canonical block headers (of block number `blockNumber`) and corresponding Merkle proofs of the CHT (Canonical Hash Trie) identified by `chtNumber`. If `fromLevel` is greater than zero, the given number of trie nodes closest to the root can be omitted from the proof.
+[`+0x0d`, `reqID`: `P`, [ [`chtNumber`: `P`, `blockNumber`: `P`, `fromLevel`: `P`], ...]] Require peer to return a `HeaderProofs` message, containing one or more canonical block headers (of block number `blockNumber`) and corresponding Merkle proofs of the CHT (Canonical Hash Trie) identified by `chtNumber`. If `fromLevel` is greater than zero, the given number of trie nodes closest to the root can be omitted from the proof.
 
 **HeaderProofs**
-[`+0x0e`, `reqID`: `P`, `BV`: `P`, [`blockHeader`, [`node_1`, `node_2`...]], ...] Return a set of structures, each containing a block header and a Merkle proof proving the header hash and belonging TD against a given CHT requested in `GetHeaderProofs`
+[`+0x0e`, `reqID`: `P`, `BV`: `P`, [ [`blockHeader`, [`node_1`, `node_2`...]], ...]] Return a set of structures, each containing a block header and a Merkle proof proving the header hash and belonging TD against a given CHT requested in `GetHeaderProofs`
 
 ### Transaction relaying
 
