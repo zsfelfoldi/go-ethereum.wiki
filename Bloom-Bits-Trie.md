@@ -7,8 +7,8 @@ The BloomBits data structure optimizes log searching by doing a bitwise transfor
 The compression algorithm is optimized for sparse input data which contains a lot of zero bytes. Decompression requires knowledge of the decompressed data length.
 The algorithm can be described with this pseudocode:
 
-   if data only contains zeroes,
-       CompressBytes(data) == nil
+   if data only contains zeroes, 
+       CompressBytes(data) == nil 
    otherwise if len(data) <= 1,
        CompressBytes(data) == data
    otherwise:
@@ -19,4 +19,4 @@ The algorithm can be described with this pseudocode:
              len(nonZeroBitset(data)) == (len(data)+7)/8
          nonZeroBytes(data) contains the non-zero bytes of data in the same order
 
-This [Go implementation](https://github.com/ethereum/go-ethereum/blob/master/common/bitutil/compress.go) can be considered a reference implementation.
+This piece of [Go code](https://github.com/ethereum/go-ethereum/blob/master/common/bitutil/compress.go) can be considered a reference implementation.
