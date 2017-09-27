@@ -78,3 +78,33 @@ Unknown keys should be ignored by both sides. This allows announcing additional 
 
 **SendTransactions**
 [`+0x0c`, `txdata_1`, `txdata_2`, ...] Require peer to add a set of transactions into its transaction pool and relay them to the ETH network.
+
+## Messages of the LES/2 protocol version (LPV2)
+
+### Handshake
+
+**Status**
+The message format identical to LES/1 with an additional key:
+
+* "announceType" `P`: set by clients, this field affects the **Announce** messages of the server. Allowed values are:
+**none** (0): no **Announce** messages are sent.
+**simple** (1, default): **Announce** messages are identical to LES/1 messages.
+**signed** (2): there is a "sign" key in the key/value list of **Announce** messages. The belonging value is a signature of an RLP encoded [`headHash`: `B_32`, `headNumber`: `P`, `headTd`: `P`] structure by the server's node key.
+
+### On-demand data retrieval
+
+**GetProofsV2**
+[`+0x0f`, `reqID`: `P`, [ [`blockhash`: `B_32`, `key`: `B_32`, `key2`: `B_32`, `fromLevel`: `P`], ...]] Require peer to return a `ProofsV2` message, containing a single (and smallest possible) set of trie nodes that proves for each request the value of index `key` from the state trie of the given block (if `key2` is empty), or the storage value of index `key2` from the storage trie referenced in the account at `key`. If `fromLevel` is greater than zero, the given number of trie nodes closest to the root can be omitted from the proof.
+
+**ProofsV2**
+[`+0x10`, `reqID`: `P`, `BV`: `P`, [`node_1`, `node_2`, ...]] Return the smallest set of trie nodes required to access the trie entry value (or prove the absence of an entry) requested in `GetProofsV2`. This set will be called a `proof set`.
+
+**GetPPTProofs**
+[`+0x11`, `reqID`: `P`, [ [`PPTid`: `P`, `sectionIdx`: `P`, `key`: `B`, `fromLevel`: `P`, `auxReq`: `P`], ...]] Require peer to return a `PPTProofs` message, containing a `proof set` and optional auxiliary data for each request. `PPTid` identifies the PPT (Post-Processed Trie) that is being requested for the section marked by `sectionIdx`. `key` and `fromLevel` are interpreted like in case of proof requests. If `auxReq` is greater than zero then auxiliary data is requested too.
+
+The following `PPTid` values are allowed in LES/2:
+**CHT** (0): request a key from the Canonical Hash Trie. If `auxReq` is 1 then the belonging header is returned as `auxData`. Note that `key` is the block number encoded as an 8-byte big endian here. Also note that the section size for CHTs has been raised to 32k instead of 4k blocks so for example a `sectionIdx` of 100 equals a `chtNumber` of 807 in case of the old **GetHeaderProofs** message.
+**BloomBits** (1): request a key from the Bloom Bits Trie. In this trie `key` is 10 bytes long, it consists of the bloom bit index encoded as a 2-byte big endian, followed by the section index encoded as an 8-byte big endian. The returned value is the corresponding compressed bloom bit vector. `auxReq` is not used. For detailed information see the [Bloom Bits Trie](https://github.com/zsfelfoldi/go-ethereum/wiki/Bloom-Bits-Trie) doc page.
+
+**PPTProofs**
+[`+0x12`, `reqID`: `P`, `BV`: `P`, [ [`node_1`, `node_2`...], [`auxData_0`, `auxData_1`, ...]] Return a `proof set` and a set of `auxData` requested in `GetPPTProofs`. The length of the `auxData` list equals the number of requests with a non-zero `auxReq`.
