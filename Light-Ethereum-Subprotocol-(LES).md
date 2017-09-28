@@ -119,7 +119,7 @@ The following `PPTid` values are allowed in LES/2:
 [`+0x14`, `reqID`: `P`, [`txHash_1`, `txHash_2`, ...]] Require peer to return a `TxStatus` message containing the status of the referenced transactions.
 
 **TxStatus**
-[`+0x15`, `reqID`: `P`,  `BV`: `P`, [[`status`: `P`, `data`: `B`], ...]] Return the current status of the sent/queried transactions. Possible `status` values are:
+[`+0x15`, `reqID`: `P`,  `BV`: `P`, [ [`status`: `P`, `data`: `B`], ...]] Return the current status of the sent/queried transactions. Possible `status` values are:
 
 * Unknown (0): transaction is unknown
 * Queued (1): transaction is queued (not processable yet)
