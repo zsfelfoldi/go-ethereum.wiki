@@ -105,7 +105,7 @@ The message format identical to LES/1 with an additional key:
 The following `PPTid` values are allowed in LES/2:
 
 * CHT (0): request a key from the Canonical Hash Trie. If `auxReq` is 1 then the belonging header is returned as `auxData`. `key` is the block number encoded as an 8-byte big endian. Note that the section size for CHTs has been raised to 32k instead of 4k blocks so for example a `sectionIdx` of 100 equals a `chtNumber` of 807 in case of the old **GetHeaderProofs** message.
-* BloomBits (1): request a key from the Bloom Bits Trie. In this trie `key` is 10 bytes long, it consists of the bloom bit index encoded as a 2-byte big endian, followed by the section index encoded as an 8-byte big endian. The returned value is the corresponding compressed bloom bit vector. `auxReq` is not used. For detailed information see the [Bloom Bits Trie](https://github.com/zsfelfoldi/go-ethereum/wiki/BloomBits-Trie) doc page.
+* BloomBits (1): request a key from the BloomBits Trie. In this trie `key` is 10 bytes long, it consists of the bloom bit index encoded as a 2-byte big endian, followed by the section index encoded as an 8-byte big endian. The returned value is the corresponding compressed bloom bit vector. `auxReq` is not used. For detailed information see the [BloomBits Trie](https://github.com/zsfelfoldi/go-ethereum/wiki/BloomBits-Trie) doc page.
 
 **PPTProofs**
 [`+0x12`, `reqID`: `P`, `BV`: `P`, [ [`node_1`, `node_2`...], [`auxData_0`, `auxData_1`, ...]] Return a `proof set` and a set of `auxData` requested in `GetPPTProofs`. The length of the `auxData` list equals the number of requests with a non-zero `auxReq`.
