@@ -76,7 +76,7 @@ Unknown keys should be ignored by both sides. This allows announcing additional 
 
 ### Transaction relaying
 
-**SendTransactions**
+**SendTx**
 [`+0x0c`, `txdata_1`, `txdata_2`, ...] Require peer to add a set of transactions into its transaction pool and relay them to the ETH network.
 
 ## Messages of the LES/2 protocol version (LPV2)
@@ -109,3 +109,20 @@ The following `PPTid` values are allowed in LES/2:
 
 **PPTProofs**
 [`+0x12`, `reqID`: `P`, `BV`: `P`, [ [`node_1`, `node_2`...], [`auxData_0`, `auxData_1`, ...]] Return a `proof set` and a set of `auxData` requested in `GetPPTProofs`. The length of the `auxData` list equals the number of requests with a non-zero `auxReq`.
+
+### Transaction relaying and status retrieval
+
+**SendTxV2**
+[`+0x13`, `reqID`: `P`, [`txdata_1`, `txdata_2`, ...]] Require peer to add a set of transactions into its transaction pool and relay them to the ETH network, then return a `TxStatus` message containing the status of the sent transactions.
+
+**GetTxStatus**
+[`+0x14`, `reqID`: `P`, [`txHash_1`, `txHash_2`, ...]] Require peer to return a `TxStatus` message containing the status of the referenced transactions.
+
+**TxStatus**
+[`+0x15`, `reqID`: `P`,  `BV`: `P`, [[`status`: `P`, `data`: `B`], ...]] Return the current status of the sent/queried transactions. Possible `status` values are:
+
+* Unknown (0): transaction is unknown
+* Queued (1): transaction is queued (not processable yet)
+* Pending (2): transaction is pending (processable)
+* Included (3): transaction is already included in the canonical chain. `data` contains an RLP-encoded [`blockHash`: `B_32`, `blockNumber`: `P`, `txIndex`: `P`] structure
+* Error (4): transaction sending failed. `data` contains a text error message
