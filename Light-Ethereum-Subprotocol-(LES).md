@@ -100,12 +100,14 @@ The message format identical to LES/1 with an additional key:
 [`+0x10`, `reqID`: `P`, `BV`: `P`, [`node_1`, `node_2`, ...]] Return the smallest set of trie nodes required to access the trie entry value (or prove the absence of an entry) requested in `GetProofsV2`. This set will be called a `proof set`.
 
 **GetPPTProofs**
-[`+0x11`, `reqID`: `P`, [ [`PPTid`: `P`, `sectionIdx`: `P`, `key`: `B`, `fromLevel`: `P`, `auxReq`: `P`], ...]] Require peer to return a `PPTProofs` message, containing a `proof set` and optional auxiliary data for each request. `PPTid` identifies the PPT (Post-Processed Trie) that is being requested for the section marked by `sectionIdx`. `key` and `fromLevel` are interpreted like in case of proof requests. If `auxReq` is greater than zero then auxiliary data is requested too.
+[`+0x11`, `reqID`: `P`, [ [`PPTid`: `P`, `sectionIdx`: `P`, `key`: `B`, `fromLevel`: `P`, `auxReq`: `P`], ...]] Require peer to return a `PPTProofs` message, containing a `proof set` and optional auxiliary data for each request. `PPTid` identifies the PPT (Post-Processed Trie) that is being requested for the section marked by `sectionIdx`. `key` and `fromLevel` are interpreted like in case of proof requests.
+
+If `auxReq` is greater than zero then auxiliary data is requested too. If `auxReq` is 1 then the root hash of the specified trie (according to the server) is returned and no trie nodes are added to the proof set. This special request will be required for trustless validation of PPTs. The interpretation of `auxReq` values greater than 1 depend on the PPT type specified by `PPTid`.
 
 The following `PPTid` values are allowed in LES/2:
 
-* CHT (0): request a key from the Canonical Hash Trie. If `auxReq` is 1 then the belonging header is returned as `auxData`. `key` is the block number encoded as an 8-byte big endian. Note that the section size for CHTs has been raised to 32k instead of 4k blocks so for example a `sectionIdx` of 100 equals a `chtNumber` of 807 in case of the old **GetHeaderProofs** message.
-* BloomBits (1): request a key from the BloomBits Trie. In this trie `key` is 10 bytes long, it consists of the bloom bit index encoded as a 2-byte big endian, followed by the section index encoded as an 8-byte big endian. The returned value is the corresponding compressed bloom bit vector. `auxReq` is not used. For detailed information see the [BloomBits Trie](https://github.com/zsfelfoldi/go-ethereum/wiki/BloomBits-Trie) doc page.
+* CHT (0): request a key from the Canonical Hash Trie. If `auxReq` is 2 then the belonging header is returned as `auxData`. `key` is the block number encoded as an 8-byte big endian. Note that the section size for CHTs has been raised to 32k instead of 4k blocks so for example a `sectionIdx` of 100 equals a `chtNumber` of 807 in case of the old **GetHeaderProofs** message.
+* BloomBits (1): request a key from the BloomBits Trie. In this trie `key` is 10 bytes long, it consists of the bloom bit index encoded as a 2-byte big endian, followed by the section index encoded as an 8-byte big endian. The returned value is the corresponding compressed bloom bit vector. For detailed information see the [BloomBits Trie](https://github.com/zsfelfoldi/go-ethereum/wiki/BloomBits-Trie) doc page.
 
 **PPTProofs**
 [`+0x12`, `reqID`: `P`, `BV`: `P`, [ [`node_1`, `node_2`...], [`auxData_0`, `auxData_1`, ...]] Return a `proof set` and a set of `auxData` requested in `GetPPTProofs`. The length of the `auxData` list equals the number of requests with a non-zero `auxReq`.
